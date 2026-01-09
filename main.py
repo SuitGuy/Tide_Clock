@@ -10,7 +10,7 @@ import sys
 import math
 import ntptime
 import zlib
-from tides import Tide
+#from tides import Tide
 import requests
 
 from utime import ticks_ms, ticks_diff, sleep, mktime, localtime
@@ -248,20 +248,21 @@ def connect_to_wifi():
             
     if wlan.status() != 3:
             return False
-def calculate_tide_times_with_model(day, month, year):
-    model = Tide()
-    tides = model.get_tides(day,month,year)
-    epd.large_text(f"{tides['High'][0]}     {tides['Low'][0]}", text_height, table_start_y + row_advance *1,2)
-    #epd.large_text(f"{extract_height(high_tide[0]['height'])}     {extract_height(low_tide[0]['height'])}", text_height, table_start_y + row_advance * 2,2)
-    if len(tides["High"]) > 1 and len(tides["Low"]) > 1:
-        epd.large_text(f"{tides['High'][1]}     {tides['Low'][1]}", text_height, table_start_y + row_advance *4,2)
-        #epd.large_text(f"{extract_height(high_tide[1]['height'])}     {extract_height(low_tide[1]['height'])}", text_height, table_start_y + row_advance * 5,2)
-    elif len(high_tide) > 1:
-        epd.large_text(f"{tides['High'][1]}     ", text_height, table_start_y + row_advance *4,2)
-        #epd.large_text(f"{extract_height(high_tide[1]['height'])}     ", text_height, table_start_y + row_advance * 5,2)
-    else:
-        epd.large_text(f"          {tides['Low'][1]}", text_height, table_start_y + row_advance *4,2)
-        #epd.large_text(f"          {extract_height(low_tide[1]['height'])}", text_height, table_start_y + row_advance * 5,2)
+# uncomment code if you want to try and generate your own tide data. this is not recomended.
+# def calculate_tide_times_with_model(day, month, year):
+#     model = Tide()
+#     tides = model.get_tides(day,month,year)
+#     epd.large_text(f"{tides['High'][0]}     {tides['Low'][0]}", text_height, table_start_y + row_advance *1,2)
+#     #epd.large_text(f"{extract_height(high_tide[0]['height'])}     {extract_height(low_tide[0]['height'])}", text_height, table_start_y + row_advance * 2,2)
+#     if len(tides["High"]) > 1 and len(tides["Low"]) > 1:
+#         epd.large_text(f"{tides['High'][1]}     {tides['Low'][1]}", text_height, table_start_y + row_advance *4,2)
+#         #epd.large_text(f"{extract_height(high_tide[1]['height'])}     {extract_height(low_tide[1]['height'])}", text_height, table_start_y + row_advance * 5,2)
+#     elif len(high_tide) > 1:
+#         epd.large_text(f"{tides['High'][1]}     ", text_height, table_start_y + row_advance *4,2)
+#         #epd.large_text(f"{extract_height(high_tide[1]['height'])}     ", text_height, table_start_y + row_advance * 5,2)
+#     else:
+#         epd.large_text(f"          {tides['Low'][1]}", text_height, table_start_y + row_advance *4,2)
+#         #epd.large_text(f"          {extract_height(low_tide[1]['height'])}", text_height, table_start_y + row_advance * 5,2)
 def my_set_time():
     print("setting time....")
     ntp_hosts = ["pool.ntp.org", "time.nist.gov", "0.europe.pool.ntp.org", "1.europe.pool.ntp.org", "2.europe.pool.ntp.org", "3.europe.pool.ntp.org"]
